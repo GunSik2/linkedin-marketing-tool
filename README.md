@@ -45,6 +45,13 @@ npm run dev
                  └─ 발행 시각 도달 → LinkedIn API POST /rest/posts
 ```
 
+## 기여하기
+
+이 프로젝트는 Hyper-Waterfall 방법론으로 개발됩니다.
+Claude Code(AI)와 함께 Issue → 계획서 → 구현 → PR 절차로 참여합니다.
+
+→ [CONTRIBUTING.md](./CONTRIBUTING.md) 참고
+
 ## 개발 현황
 
 - [Issue #3](https://github.com/GunSik2/linkedin-marketing-tool/issues/3) — 예약 포스팅
