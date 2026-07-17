@@ -26,3 +26,22 @@ export async function cancelPost(id) {
     throw new Error(err.detail || `오류: ${res.status}`);
   }
 }
+
+export async function fetchPost(id) {
+  const res = await fetch(`${BASE}/posts/${id}`);
+  if (!res.ok) throw new Error(`서버 오류: ${res.status}`);
+  return res.json();
+}
+
+export async function updatePost(id, { content, scheduled_at }) {
+  const res = await fetch(`${BASE}/posts/${id}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ content, scheduled_at }),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.detail || `오류: ${res.status}`);
+  }
+  return res.json();
+}
