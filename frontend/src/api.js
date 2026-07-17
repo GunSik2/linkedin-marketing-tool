@@ -45,3 +45,22 @@ export async function updatePost(id, { content, scheduled_at }) {
   }
   return res.json();
 }
+
+export async function fetchSettings() {
+  const res = await fetch(`${BASE}/settings`);
+  if (!res.ok) throw new Error(`서버 오류: ${res.status}`);
+  return res.json();
+}
+
+export async function updateSettings({ access_token, org_urn }) {
+  const res = await fetch(`${BASE}/settings`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ access_token, org_urn }),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.detail || `오류: ${res.status}`);
+  }
+  return res.json();
+}

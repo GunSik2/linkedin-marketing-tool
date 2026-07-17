@@ -5,7 +5,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from .database import engine, Base, run_migrations
-from .routers import posts
+from .routers import posts, settings
 from .services.scheduler import start_scheduler, stop_scheduler
 
 load_dotenv()
@@ -33,6 +33,7 @@ app.add_middleware(
 )
 
 app.include_router(posts.router, prefix="/api")
+app.include_router(settings.router, prefix="/api")
 
 
 @app.get("/api/health")
