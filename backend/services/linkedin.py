@@ -1,15 +1,13 @@
-import os
 import requests
+
+from .settings import get_linkedin_credentials
 
 
 LINKEDIN_API_BASE = "https://api.linkedin.com"
 LINKEDIN_VERSION = "202601"
 
 
-def _headers() -> dict:
-    token = os.getenv("LINKEDIN_ORG_ACCESS_TOKEN", "")
-    if not token:
-        raise ValueError("LINKEDIN_ORG_ACCESS_TOKEN이 설정되지 않았습니다.")
+def _headers(token: str) -> dict:
     return {
         "Authorization": f"Bearer {token}",
         "LinkedIn-Version": LINKEDIN_VERSION,
@@ -20,7 +18,9 @@ def _headers() -> dict:
 
 def publish_post(content: str) -> str:
     """LinkedIn 조직 페이지에 포스트를 즉시 발행하고 post ID를 반환한다."""
-    org_urn = os.getenv("LINKEDIN_ORG_URN", "")
+    token, org_urn = get_linkedin_credentials()
+    if not token:
+        raise ValueError("LINKEDIN_ORG_ACCESS_TOKEN이 설정되지 않았습니다.")
     if not org_urn:
         raise ValueError("LINKEDIN_ORG_URN이 설정되지 않았습니다.")
 
@@ -39,7 +39,7 @@ def publish_post(content: str) -> str:
 
     resp = requests.post(
         f"{LINKEDIN_API_BASE}/rest/posts",
-        headers=_headers(),
+        headers=_headers(token),
         json=payload,
         timeout=10,
     )

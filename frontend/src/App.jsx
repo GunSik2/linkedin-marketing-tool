@@ -9,6 +9,7 @@ export default function App() {
         <nav>
           <Link to="/">목록</Link>
           <Link to="/new">새 포스트 예약</Link>
+          <Link to="/settings">설정</Link>
         </nav>
       </header>
       <Outlet />

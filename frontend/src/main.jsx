@@ -5,6 +5,7 @@ import App from "./App.jsx";
 import PostListPage from "./pages/PostListPage.jsx";
 import PostFormPage from "./pages/PostFormPage.jsx";
 import PostDetailPage from "./pages/PostDetailPage.jsx";
+import SettingsPage from "./pages/SettingsPage.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
@@ -15,6 +16,7 @@ createRoot(document.getElementById("root")).render(
           <Route path="new" element={<PostFormPage />} />
           <Route path="posts/:id" element={<PostDetailPage />} />
           <Route path="posts/:id/edit" element={<PostFormPage />} />
+          <Route path="settings" element={<SettingsPage />} />
         </Route>
       </Routes>
     </BrowserRouter>
