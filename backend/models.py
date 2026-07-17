@@ -13,6 +13,8 @@ class Post(Base):
     status: Mapped[str] = mapped_column(String(20), default="scheduled")
     # scheduled | published | failed | cancelled
     linkedin_post_id: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    linkedin_post_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
     error_message: Mapped[str | None] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
     published_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    failed_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)

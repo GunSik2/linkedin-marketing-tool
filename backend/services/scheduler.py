@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 
 from ..database import SessionLocal
 from ..models import Post
-from .linkedin import publish_post
+from .linkedin import publish_post, build_post_url
 
 logger = logging.getLogger(__name__)
 scheduler = BackgroundScheduler(timezone="UTC")
@@ -28,11 +28,14 @@ def _publish_due_posts():
                 post_id = publish_post(post.content)
                 post.status = "published"
                 post.linkedin_post_id = post_id
+                post.linkedin_post_url = build_post_url(post_id)
                 post.published_at = datetime.utcnow()
+                post.error_message = None
                 logger.info(f"[Scheduler] 발행 완료 post.id={post.id} linkedin_id={post_id}")
             except Exception as e:
                 post.status = "failed"
                 post.error_message = str(e)
+                post.failed_at = datetime.utcnow()
                 logger.error(f"[Scheduler] 발행 실패 post.id={post.id}: {e}")
 
         if due_posts:

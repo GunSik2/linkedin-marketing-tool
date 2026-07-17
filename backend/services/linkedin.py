@@ -51,3 +51,12 @@ def publish_post(content: str) -> str:
     raise RuntimeError(
         f"LinkedIn API 오류 {resp.status_code}: {resp.text[:300]}"
     )
+
+
+def build_post_url(raw_post_id: str) -> str:
+    """발행된 포스트의 공개 URL을 만든다.
+
+    paasup-brain/scripts/linkedin_publish.py에서 실제로 검증되어 쓰이고 있는
+    URL 조립 방식과 동일하다.
+    """
+    return f"https://www.linkedin.com/feed/update/{raw_post_id}/"

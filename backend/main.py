@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from .database import engine, Base
+from .database import engine, Base, run_migrations
 from .routers import posts
 from .services.scheduler import start_scheduler, stop_scheduler
 
@@ -12,6 +12,7 @@ load_dotenv()
 
 # DB 테이블 초기화
 Base.metadata.create_all(bind=engine)
+run_migrations()
 
 
 @asynccontextmanager
